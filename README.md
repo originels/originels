@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/header.svg" alt="originels — native apps for macOS & Windows" width="100%">
+<img src="assets/header.svg" alt="originels — native apps for macOS, Windows & Linux" width="100%">
 
 <a href="https://github.com/originels/nook"><img src="assets/nook.svg" alt="Nook — your MacBook's notch, turned into a workspace" width="100%"></a>
 

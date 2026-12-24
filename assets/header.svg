@@ -52,7 +52,7 @@
 <text class="mono t" x="420.0" y="81.5" text-anchor="middle" font-size="10" fill="#8fb4f9">FIG. 01 — ORIGINELS</text>
 <text class="sans t" x="78" y="210" font-size="112" font-weight="600" fill="#f2f5fa" letter-spacing="-5">originels<tspan fill="#3a83f7">.</tspan></text>
 <path class="d2" pathLength="1" d="M80 238H760" stroke="#8fb4f9" stroke-opacity=".5" stroke-dasharray="4 4"/>
-<text class="mono t" x="80" y="272" font-size="15" fill="#8d99aa" letter-spacing="2">NATIVE APPS FOR MACOS &amp; WINDOWS</text>
+<text class="mono t" x="80" y="272" font-size="15" fill="#8d99aa" letter-spacing="2">NATIVE APPS FOR MACOS, WINDOWS &amp; LINUX</text>
 <text class="sans t2" x="80" y="320" font-size="21" fill="#f2f5fa">Small tools, drawn with care, that make the desktop feel nicer.</text>
 <text class="mono t2" x="80" y="352" font-size="13" fill="#3a83f7">&gt; building the next one<tspan class="blink">_</tspan></text>
 <g stroke="#3a83f7" stroke-width="1"><path class="d" pathLength="1" d="M48 120V360"/><path d="M42 120h12M42 360h12"/>
