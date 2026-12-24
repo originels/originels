@@ -71,7 +71,7 @@
 <text class="sans t2" x="640" y="212" font-size="16.5" fill="#8d99aa">Files, notes and leads sit on one graph, in an</text>
 <text class="sans t2" x="640" y="238" font-size="16.5" fill="#8d99aa">encrypted file that remembers every version.</text>
 <path class="d2" pathLength="1" d="M640 278H1150" stroke="#8fb4f9" stroke-opacity=".35"/>
-<text class="mono t2" x="640" y="300" font-size="11" fill="#8d99aa" letter-spacing="1">PLATFORM</text><text class="mono t2" x="740" y="300" font-size="11.5" fill="#f2f5fa">macOS · Windows in beta · Linux later</text>
+<text class="mono t2" x="640" y="300" font-size="11" fill="#8d99aa" letter-spacing="1">PLATFORM</text><text class="mono t2" x="740" y="300" font-size="11.5" fill="#f2f5fa">macOS · Windows · Linux</text>
 <text class="mono t2" x="640" y="320" font-size="11" fill="#8d99aa" letter-spacing="1">STACK</text><text class="mono t2" x="740" y="320" font-size="11.5" fill="#f2f5fa">Rust core · Swift app</text>
 <text class="mono t2" x="640" y="340" font-size="11" fill="#8d99aa" letter-spacing="1">SEALED</text><text class="mono t2" x="740" y="340" font-size="11.5" fill="#f2f5fa">XChaCha20-Poly1305 · Argon2id</text>
 <text class="mono t2" x="1150" y="74" font-size="11" fill="#8fb4f9" text-anchor="end">github.com/originels/hush ↗</text>
