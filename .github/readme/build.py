@@ -12,22 +12,38 @@ ROWS=[("nook","Nook","Your Mac's notch, turned into a workspace.","macOS","Swift
  ("hush","Hush","Your projects, sealed in one encrypted file.","macOS · Windows · Linux","Rust · Swift",I+"hush.svg","originels/hush"),
  ("uwuhq","UwUhq","A Discord bot for moderation and anti-raid.","Discord","JavaScript",I+"uwuhq.svg","UwUhq/Discord-Bot")]
 
+import urllib.error
+
+def api(path):
+    req=urllib.request.Request("https://api.github.com/repos/"+path,headers={"Accept":"application/vnd.github+json","User-Agent":"readme-build"})
+    tok=os.environ.get("GITHUB_TOKEN")
+    if tok: req.add_header("Authorization","Bearer "+tok)
+    with urllib.request.urlopen(req,timeout=20) as r: return json.load(r)
+
 def stars(key,repo):
     test=os.environ.get("STARS_TEST")  # e.g. "nook=12,hush=3" to preview without the API
     if test:
         return int(dict(kv.split("=") for kv in test.split(",")).get(key,0))
-    req=urllib.request.Request("https://api.github.com/repos/"+repo,headers={"Accept":"application/vnd.github+json","User-Agent":"readme-build"})
-    tok=os.environ.get("GITHUB_TOKEN")
-    if tok: req.add_header("Authorization","Bearer "+tok)
-    try:
-        with urllib.request.urlopen(req,timeout=20) as r: return json.load(r)["stargazers_count"]
+    try: return api(repo)["stargazers_count"]
     except Exception as e:
         print("stars unavailable for",repo,e); return None
+
+def version(repo):
+    """The latest release's tag, "" when the project has no release yet."""
+    try: return api(repo+"/releases/latest")["tag_name"]
+    except urllib.error.HTTPError as e:
+        if e.code==404: return ""
+        print("release unavailable for",repo,e); return None
+    except Exception as e:
+        print("release unavailable for",repo,e); return None
+
 STARS={r[6]:stars(r[0],r[6]) for r in ROWS}
-if None in STARS.values(): sys.exit("could not read every star count; leaving the images as they are")
+VERSIONS={r[6]:version(r[6]) for r in ROWS}
+if None in STARS.values() or None in VERSIONS.values():
+    sys.exit("could not read every project; leaving the images as they are")
 def fmt(n): return f"{n/1000:.1f}k".replace(".0k","k") if n>=1000 else str(n)
 LANGS="Swift · Rust · C++ · TypeScript · JavaScript · Python"
-allt=" ".join([HEAD[0],HEAD[1],*HEAD[2],LANGS,"0123456789.k"]+[" ".join(r[1:5]) for r in ROWS])
+allt=" ".join([HEAD[0],HEAD[1],*HEAD[2],LANGS,"0123456789.kv-abcdefghijklmnopqrstuvwxyz"]+[" ".join(r[1:5]) for r in ROWS])
 fonts={}
 def sub(name,fam,w):
     o=subset.Options(); o.flavor='woff2'; o.layout_features=['*']
@@ -62,9 +78,13 @@ for mode,c in C.items():
     open(f'{out}/header-{mode}.svg','w').write(svg(120,b,c))
     for key,name,desc,plat,lang,icon,repo in ROWS:
         n=STARS[repo]; star=''
+        x=66+width('Geist-SemiBold.woff2',name,17)+10
+        v=VERSIONS[repo]
+        if v:
+            star+=f'<text class="m" x="{x:.1f}" y="36" font-size="12" fill="{c["m"]}">{esc(v)}</text>'
+            x+=width('GeistMono-Regular.woff2',v,12)+14
         if n>=STAR_MIN:
-            x=66+width('Geist-SemiBold.woff2',name,17)+12
-            star=f'<g transform="translate({x:.1f},26.5) scale(0.6)" fill="{c["m"]}"><path d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6 3.1 15.2 4 9.7 0 5.8 5.6 5z"/></g><text class="m" x="{x+13:.1f}" y="36" font-size="12" fill="{c["m"]}">{fmt(n)}</text>'
+            star+=f'<g transform="translate({x:.1f},26.5) scale(0.6)" fill="{c["m"]}"><path d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6 3.1 15.2 4 9.7 0 5.8 5.6 5z"/></g><text class="m" x="{x+13:.1f}" y="36" font-size="12" fill="{c["m"]}">{fmt(n)}</text>'
         b=f'''<defs><clipPath id="i"><rect x="2" y="18" width="46" height="46" rx="11"/></clipPath></defs>
 <image href="{uri(icon)}" x="2" y="18" width="46" height="46" clip-path="url(#i)"/>
 <text class="g" x="66" y="37" font-size="17" font-weight="600" fill="{c['l']}">{name}</text>
@@ -76,4 +96,4 @@ for mode,c in C.items():
         open(f'{out}/{key}-{mode}.svg','w').write(svg(82,b,c))
     b=f'<text class="m" x="0" y="30" font-size="13" fill="{c["m"]}">{esc(LANGS)}</text>'
     open(f'{out}/footer-{mode}.svg','w').write(svg(44,b,c))
-print('ok', STARS)
+print('ok', STARS, VERSIONS)
