@@ -1,15 +1,6 @@
-<div align="center">
-
-<img src="assets/header.svg" alt="originels — native apps for macOS, Windows & Linux" width="100%">
-
-<a href="https://github.com/originels/nook"><img src="assets/nook.svg" alt="Nook — your MacBook's notch, turned into a workspace" width="100%"></a>
-
-<a href="https://github.com/originels/tumble"><img src="assets/tumble.svg" alt="Tumble — real thumbnails for 3D files in Finder and Windows Explorer" width="100%"></a>
-
-<a href="https://github.com/originels/hush"><img src="assets/hush.svg" alt="Hush — your projects, sealed in one file" width="100%"></a>
-
-<img src="assets/materials.svg" alt="Materials: Swift, Rust, C++, TypeScript, Python, Node.js, PostgreSQL, Docker" width="100%">
-
-<img src="assets/footer.svg" alt="" width="100%">
-
-</div>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" alt="originels — native apps for macOS, Windows and Linux. I make small, fast apps that feel at home on your computer. Free and open source." width="100%"></picture>
+<a href="https://github.com/originels/nook"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/nook-dark.svg"><img src="assets/nook-light.svg" alt="Nook — your Mac's notch, turned into a workspace. macOS, Swift." width="100%"></picture></a>
+<a href="https://github.com/originels/tumble"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tumble-dark.svg"><img src="assets/tumble-light.svg" alt="Tumble — 3D previews right in Finder and Explorer. macOS and Windows, Swift and Rust." width="100%"></picture></a>
+<a href="https://github.com/originels/hush"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hush-dark.svg"><img src="assets/hush-light.svg" alt="Hush — your projects, sealed in one encrypted file. macOS, Windows and Linux, Rust and Swift." width="100%"></picture></a>
+<a href="https://github.com/UwUhq/Discord-Bot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/uwuhq-dark.svg"><img src="assets/uwuhq-light.svg" alt="UwUhq — a Discord bot for moderation and anti-raid. JavaScript." width="100%"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg"><img src="assets/footer-light.svg" alt="Swift, Rust, C++, TypeScript, JavaScript, Python" width="100%"></picture>
