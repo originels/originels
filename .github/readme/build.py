@@ -1,4 +1,4 @@
-import base64, io, json, os, sys, urllib.request
+import base64, io, json, os, re, sys, urllib.request
 
 # A project shows its stars once it has at least this many.
 STAR_MIN = 10
@@ -37,9 +37,30 @@ def version(repo):
     except Exception as e:
         print("release unavailable for",repo,e); return None
 
+# Only installers count as downloads, not update manifests, signatures or data files.
+INSTALLER=re.compile(r"\.(dmg|pkg|zip|exe|msi|msix|AppImage|deb|rpm|tar\.gz)$")
+
+def downloads(key,repo):
+    """Every installer downloaded from the project's version releases, all versions together."""
+    test=os.environ.get("DOWNLOADS_TEST")  # e.g. "nook=1200" to preview without the API
+    if test:
+        return int(dict(kv.split("=") for kv in test.split(",")).get(key,0))
+    total=0; page=1
+    try:
+        while True:
+            rel=api(f"{repo}/releases?per_page=100&page={page}")
+            for r in rel:
+                if r["tag_name"].startswith("v"):
+                    total+=sum(a["download_count"] for a in r["assets"] if INSTALLER.search(a["name"]))
+            if len(rel)<100: return total
+            page+=1
+    except Exception as e:
+        print("downloads unavailable for",repo,e); return None
+
 STARS={r[6]:stars(r[0],r[6]) for r in ROWS}
+DOWNLOADS={r[6]:downloads(r[0],r[6]) for r in ROWS}
 VERSIONS={r[6]:version(r[6]) for r in ROWS}
-if None in STARS.values() or None in VERSIONS.values():
+if None in STARS.values() or None in VERSIONS.values() or None in DOWNLOADS.values():
     sys.exit("could not read every project; leaving the images as they are")
 def fmt(n): return f"{n/1000:.1f}k".replace(".0k","k") if n>=1000 else str(n)
 LANGS="Swift · Rust · C++ · TypeScript · JavaScript · Python"
@@ -83,6 +104,10 @@ for mode,c in C.items():
         if v:
             star+=f'<text class="m" x="{x:.1f}" y="36" font-size="12" fill="{c["m"]}">{esc(v)}</text>'
             x+=width('GeistMono-Regular.woff2',v,12)+14
+        d=DOWNLOADS[repo]
+        if d:
+            star+=f'<g transform="translate({x:.1f},26.5)" fill="none" stroke="{c["m"]}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 0.5v6.5M2.2 4.4 5 7.2l2.8-2.8M0.8 9.5h8.4"/></g><text class="m" x="{x+14:.1f}" y="36" font-size="12" fill="{c["m"]}">{fmt(d)}</text>'
+            x+=14+width('GeistMono-Regular.woff2',fmt(d),12)+14
         if n>=STAR_MIN:
             star+=f'<g transform="translate({x:.1f},26.5) scale(0.6)" fill="{c["m"]}"><path d="M8 0l2.4 5 5.6.8-4 3.9.9 5.5L8 12.6 3.1 15.2 4 9.7 0 5.8 5.6 5z"/></g><text class="m" x="{x+13:.1f}" y="36" font-size="12" fill="{c["m"]}">{fmt(n)}</text>'
         b=f'''<defs><clipPath id="i"><rect x="2" y="18" width="46" height="46" rx="11"/></clipPath></defs>
@@ -96,4 +121,4 @@ for mode,c in C.items():
         open(f'{out}/{key}-{mode}.svg','w').write(svg(82,b,c))
     b=f'<text class="m" x="0" y="30" font-size="13" fill="{c["m"]}">{esc(LANGS)}</text>'
     open(f'{out}/footer-{mode}.svg','w').write(svg(44,b,c))
-print('ok', STARS, VERSIONS)
+print('ok', STARS, VERSIONS, DOWNLOADS)
