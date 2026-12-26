@@ -37,8 +37,13 @@ def version(repo):
     except Exception as e:
         print("release unavailable for",repo,e); return None
 
+# Shown while a project has no release on GitHub yet. UwUhq: the first bots
+# (April 2025), then the open-source rewrite of December 2026 with its docs and toolkit.
+ESTIMATED={"UwUhq/Discord-Bot":"v2.1.0"}
+
 STARS={r[6]:stars(r[0],r[6]) for r in ROWS}
 VERSIONS={r[6]:version(r[6]) for r in ROWS}
+VERSIONS={k:(v or ESTIMATED.get(k,"")) if v is not None else None for k,v in VERSIONS.items()}
 if None in STARS.values() or None in VERSIONS.values():
     sys.exit("could not read every project; leaving the images as they are")
 def fmt(n): return f"{n/1000:.1f}k".replace(".0k","k") if n>=1000 else str(n)
