@@ -4,3 +4,5 @@
 <a href="https://github.com/originels/hush"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hush-dark.svg"><img src="assets/hush-light.svg" alt="Hush — your projects, sealed in one encrypted file. macOS, Windows and Linux, Rust and Swift." width="100%"></picture></a>
 <a href="https://github.com/UwUhq/Discord-Bot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/uwuhq-dark.svg"><img src="assets/uwuhq-light.svg" alt="UwUhq — a Discord bot for moderation and anti-raid. JavaScript." width="100%"></picture></a>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg"><img src="assets/footer-light.svg" alt="Swift, Rust, C++, TypeScript, JavaScript, Python" width="100%"></picture>
+
+<a href="https://github.com/originels"><img src="https://komarev.com/ghpvc/?username=originels&style=flat-square&color=4493f8&label=profile%20views" alt="Profile views"></a>
