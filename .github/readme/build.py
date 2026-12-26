@@ -2,6 +2,8 @@ import base64, io, json, os, re, sys, urllib.request
 
 # A project shows its stars once it has at least this many.
 STAR_MIN = 10
+# And its total downloads once it has at least this many.
+DOWNLOAD_MIN = 100
 from fontTools import subset
 from fontTools.ttLib import TTFont
 HERE=os.path.dirname(os.path.abspath(__file__)); F=HERE+'/fonts/'; I=HERE+'/icons/'
@@ -105,7 +107,7 @@ for mode,c in C.items():
             star+=f'<text class="m" x="{x:.1f}" y="36" font-size="12" fill="{c["m"]}">{esc(v)}</text>'
             x+=width('GeistMono-Regular.woff2',v,12)+14
         d=DOWNLOADS[repo]
-        if d:
+        if d>=DOWNLOAD_MIN:
             star+=f'<g transform="translate({x:.1f},26.5)" fill="none" stroke="{c["m"]}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 0.5v6.5M2.2 4.4 5 7.2l2.8-2.8M0.8 9.5h8.4"/></g><text class="m" x="{x+14:.1f}" y="36" font-size="12" fill="{c["m"]}">{fmt(d)}</text>'
             x+=14+width('GeistMono-Regular.woff2',fmt(d),12)+14
         if n>=STAR_MIN:
