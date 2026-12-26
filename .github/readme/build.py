@@ -42,8 +42,8 @@ def width(name,txt,size):
 C={'dark':dict(t='#f0f6fc',m='#8d96a0',b='#c9d1d9',l='#4493f8',h='#30363d',r='#21262d'),
    'light':dict(t='#1f2328',m='#59636e',b='#1f2328',l='#0969da',h='#d1d9e0',r='#d8dee4')}
 W=840
-def svg(h,body,c):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}"><style>{CSS}
+def svg(h,body,c,w=W):
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}"><style>{CSS}
 .g{{font-family:G,-apple-system,sans-serif}}.m{{font-family:M,ui-monospace,monospace}}</style>{body}</svg>'''
 def esc(s): return s.replace('&','&amp;').replace("'","&#39;")
 def uri(p):
@@ -51,13 +51,15 @@ def uri(p):
     return f'data:{mt};base64,'+base64.b64encode(open(p,'rb').read()).decode()
 out=sys.argv[1] if len(sys.argv)>1 else os.path.join(HERE,'..','..','assets')
 for mode,c in C.items():
-    tw=width('Geist-SemiBold.woff2',HEAD[0],30)
-    b=f'''<text class="g" x="0" y="42" font-size="30" font-weight="600" letter-spacing="-0.6" fill="{c['t']}">{HEAD[0]}</text>
-<text class="m" x="{tw-0.6*9+14:.1f}" y="40" font-size="13" fill="{c['m']}">{esc(HEAD[1])}</text>
-<rect x="0" y="70" width="{W}" height="1" fill="{c['h']}"/>
-<text class="g" x="0" y="106" font-size="16" fill="{c['b']}">{esc(HEAD[2][0])}</text>
-<text class="g" x="0" y="132" font-size="16" fill="{c['b']}">{esc(HEAD[2][1])}</text>'''
-    open(f'{out}/header-{mode}.svg','w').write(svg(150,b,c))
+    # The name alone, sized to fit, so the follower and view badges sit right after it.
+    tw=width('Geist-SemiBold.woff2',HEAD[0],30)-0.6*8
+    t=f'<text class="g" x="0" y="31" font-size="30" font-weight="600" letter-spacing="-0.6" fill="{c["t"]}">{HEAD[0]}</text>'
+    open(f'{out}/name-{mode}.svg','w').write(svg(35,t,c,w=round(tw+8)))
+    b=f'''<text class="m" x="0" y="18" font-size="13" fill="{c['m']}">{esc(HEAD[1])}</text>
+<rect x="0" y="40" width="{W}" height="1" fill="{c['h']}"/>
+<text class="g" x="0" y="76" font-size="16" fill="{c['b']}">{esc(HEAD[2][0])}</text>
+<text class="g" x="0" y="102" font-size="16" fill="{c['b']}">{esc(HEAD[2][1])}</text>'''
+    open(f'{out}/header-{mode}.svg','w').write(svg(120,b,c))
     for key,name,desc,plat,lang,icon,repo in ROWS:
         n=STARS[repo]; star=''
         if n>=STAR_MIN:
